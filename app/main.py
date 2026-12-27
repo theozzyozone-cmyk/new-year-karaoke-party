@@ -157,8 +157,8 @@ async def events(code: str, request: Request):
                 last = room["version"]
                 data = await snapshot(code)
                 import json
-                yield f"event: state\\ndata: {json.dumps(data, ensure_ascii=False)}\\n\\n"
+                yield f"event: state\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
             room["event"].clear()
             try: await asyncio.wait_for(room["event"].wait(), timeout=15)
-            except asyncio.TimeoutError: yield ": keep-alive\\n\\n"
+            except asyncio.TimeoutError: yield ": keep-alive\n\n"
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
